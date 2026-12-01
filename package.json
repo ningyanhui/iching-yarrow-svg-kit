@@ -1,0 +1,27 @@
+{
+  "name": "iching-yarrow-svg-kit",
+  "version": "1.0.0",
+  "description": "Zero-dependency 49-stalk I Ching (Zhouyi) yarrow probability simulator & 64-hexagram archival SVG generator.",
+  "type": "module",
+  "main": "yarrow.js",
+  "exports": {
+    ".": "./yarrow.js",
+    "./svg": "./hexagram-svg.js"
+  },
+  "keywords": [
+    "iching",
+    "zhouyi",
+    "yarrow",
+    "hexagram",
+    "svg",
+    "probability",
+    "philosophy",
+    "cultural-study"
+  ],
+  "homepage": "https://yijingning.com/tools/yarrow-simulator",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ningyanhui/iching-yarrow-svg-kit.git"
+  },
+  "license": "MIT"
+}

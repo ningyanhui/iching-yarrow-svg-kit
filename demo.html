@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I Ching Yarrow Probability & Archival SVG Kit Demo</title>
+  <style>
+    body { font-family: Georgia, serif; background: #090908; color: #F4EFE6; max-width: 780px; margin: 40px auto; padding: 0 16px; line-height: 1.65; }
+    h1, h2 { color: #E8C987; font-weight: 400; }
+    .card { border: 1px solid rgba(212,175,103,0.3); border-radius: 6px; padding: 18px; margin: 18px 0; background: #11100D; }
+    button { background: #D4AF67; color: #090908; border: none; padding: 8px 14px; border-radius: 4px; font-weight: 600; cursor: pointer; }
+    pre { background: #070706; padding: 12px; border-radius: 4px; overflow-x: auto; font-size: 13px; color: #E8D9B5; }
+    a { color: #E8C987; }
+  </style>
+</head>
+<body>
+  <h1>I Ching Yarrow Probability &amp; Archival SVG Kit</h1>
+  <p>Zero-dependency classical Zhouyi study utilities. Explore the full hosted tools on <a href="https://yijingning.com/tools/yarrow-simulator">yijingning.com</a>.</p>
+
+  <div class="card">
+    <h2>1. 49-Stalk Yarrow vs Three Coins (10,000 Trials)</h2>
+    <button id="runBtn">Run 10,000-Trial Comparison</button>
+    <pre id="simOut">Click the button to simulate...</pre>
+  </div>
+
+  <div class="card">
+    <h2>2. Hexagram #28 (Da Guo) Archival SVG</h2>
+    <div id="svgOut" style="display:flex;gap:16px;align-items:center;"></div>
+    <p style="font-size:12px;color:#8C8577;">Powered by <a href="https://yijingning.com/tools/hexagram-svg-widget">HUI Philosophy SVG Generator</a></p>
+  </div>
+
+  <script type="module">
+    import { simulateDistribution, THEORETICAL_PROBABILITIES } from "./yarrow.js";
+    import { renderHexagramSvg } from "./hexagram-svg.js";
+
+    document.getElementById("svgOut").innerHTML =
+      renderHexagramSvg(28, { theme: "obsidian", moving: 4, background: true }) +
+      renderHexagramSvg(28, { theme: "paper", moving: 4, background: true });
+
+    document.getElementById("runBtn").addEventListener("click", () => {
+      const y = simulateDistribution(10000, "yarrow");
+      const c = simulateDistribution(10000, "coins");
+      document.getElementById("simOut").textContent = JSON.stringify({ yarrow: y.ratios, coins: c.ratios, theoretical: THEORETICAL_PROBABILITIES }, null, 2);
+    });
+  </script>
+</body>
+</html>
